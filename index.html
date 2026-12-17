@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un detalle para Galilea ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:20px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#ffe0e9,#fff1f4,#f9c9d8);
+ font-family:Georgia,serif;color:#774354;
+}
+.card{
+ width:100%;max-width:430px;background:#ffffffed;
+ padding:30px 23px;border-radius:25px;
+ box-shadow:0 12px 40px #a94f7130;text-align:center;
+}
+h1{color:#c05277;font-size:27px}
+h2{color:#bd5878;font-size:21px}
+p{line-height:1.7}
+.heart{font-size:48px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+button{
+ display:block;width:100%;margin:12px 0;padding:14px;
+ border:0;border-radius:25px;background:#d96e91;
+ color:white;font-size:15px;cursor:pointer;
+ transition:.2s;
+}
+button:hover{background:#b94d75;transform:scale(1.02)}
+.secondary{background:#f5d4df;color:#9b4864}
+.hidden{display:none}
+#feedback{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.letter{
+ text-align:left;background:#fff3f6;
+ padding:18px;border-radius:16px;line-height:1.8;
+ font-size:15px;
+}
+.small{font-size:13px;color:#a87988}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+<section id="start">
+ <div class="heart">💗</div>
+ <h1>Hola, Galilea</h1>
+ <p>Quiero proponerte un pequeño juego. No hay respuestas incorrectas, solamente unas preguntitas y un detalle que preparé para ti ❤️</p>
+ <button onclick="begin()">¡Vamos a jugar! 🌷</button>
+</section>
+
+<section id="game" class="hidden">
+ <div class="heart">💌</div>
+ <p class="small" id="number"></p>
+ <h2 id="question"></h2>
+ <div id="answers"></div>
+ <div id="feedback" class="hidden"></div>
+ <button id="continue" class="hidden" onclick="next()">Continuar ❤️</button>
+</section>
+
+<section id="ending" class="hidden">
+ <div class="heart">💖</div>
+ <h1>¡Llegaste al final!</h1>
+ <p>Pero todavía tengo algo que quiero que leas con mucho cariño...</p>
+ <button onclick="openLetter()">Abrir mi carta 💌</button>
+ <div id="letter" class="hidden">
+  <div class="letter">
+   ¿Sabes algo, Galilea? ❤️ Hay mujeres que simplemente merecen que la vida les devuelva un poquito de todo lo bonito que llevan dentro y tú eres una de ellas
+
+   <br><br>
+
+   Admiro muchísimo la mamá que eres, la manera en que luchas por Mika y Emma y cómo encuentras fuerzas incluso en esos días en los que quizás todo parece cuesta arriba. Pero hay algo que quiero que nunca olvides: no eres solamente una mamá increíble, también eres una mujer maravillosa que merece sentirse amada, cuidada, admirada y valorada
+
+   <br><br>
+
+   Ojalá nunca pierdas esa luz tan bonita que tienes ni esas ganas de seguir adelante. Y cuando la vida se ponga difícil, recuerda que no tienes que ser fuerte todo el tiempo. También mereces descansar, recibir cariño y tener a alguien que te abrace el alma sin que tengas que pedirlo
+
+   <br><br>
+
+   No sé qué tenga preparado la vida para nosotros, pero sí sé que me gustaría seguir conociéndote, compartir más momentos contigo y tener la oportunidad de demostrarte que también existen personas que quieren verte feliz, que celebran tus logros y que desean verte cumplir cada uno de tus sueños
+
+   <br><br>
+
+   Porque si algo tengo claro es que una mujer como tú no solamente merece que la quieran, merece que la quieran bonito ❤️✨
+  </div>
+  <h2>Gracias por ser tú, Galilea ❤️</h2>
+ </div>
+</section>
+
+</div>
+
+<script>
+const questions=[
+ {
+ q:"Primera pregunta... ¿Cuándo fue la última vez que te recordaron lo increíble que eres?",
+ a:["Hace poquito 🥰","Hace mucho 🥺","No lo recuerdo ❤️"],
+ f:"Pues hoy quiero recordártelo: eres una mujer extraordinaria y nunca deberías dudarlo ❤️"
+ },
+ {
+ q:"¿Sabes qué es lo que más merece una mujer como tú?",
+ a:["Mucho amor ❤️","Tranquilidad 🌷","Que la valoren 🥹"],
+ f:"¡Exactamente! Mereces todo eso y muchísimo más. No solamente por lo que haces por los demás, sino por la mujer que eres"
+ },
+ {
+ q:"¿Y cuándo las cosas se ponen difíciles qué deberías recordar?",
+ a:["Que debo seguir luchando 💪","Que también puedo descansar 🫶","Que no estoy sola ❤️"],
+ f:"Nunca olvides que ser fuerte no significa cargar con todo. También mereces que te cuiden y te acompañen"
+ },
+ {
+ q:"Una última pregunta... ¿Te gustaría recibir más momentos bonitos y razones para sonreír?",
+ a:["¡Claro que sí! 🥰","Me encantaría ❤️","Por supuesto 🌷"],
+ f:"Entonces espero que la vida te sorprenda con cosas preciosas. Y me encantaría poder ser parte de algunas de esas sonrisas ❤️"
+ }
+];
+
+let index=0;
+
+function begin(){
+ document.getElementById("start").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+ render();
+}
+
+function render(){
+ document.getElementById("number").textContent=
+ "Pregunta "+(index+1)+" de "+questions.length;
+ document.getElementById("question").textContent=questions[index].q;
+ document.getElementById("feedback").classList.add("hidden");
+ document.getElementById("continue").classList.add("hidden");
+ const box=document.getElementById("answers");
+ box.innerHTML="";
+ questions[index].a.forEach(answer=>{
+  let btn=document.createElement("button");
+  btn.className="secondary";
+  btn.textContent=answer;
+  btn.onclick=()=>respond();
+  box.appendChild(btn);
+ });
+}
+
+function respond(){
+ document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);
+ const feedback=document.getElementById("feedback");
+ feedback.textContent=questions[index].f;
+ feedback.classList.remove("hidden");
+ document.getElementById("continue").classList.remove("hidden");
+ document.getElementById("answers").style.opacity=".5";
+}
+
+function next(){
+ index++;
+ if(index<questions.length){
+  document.getElementById("answers").style.opacity="1";
+  render();
+ }else{
+  document.getElementById("game").classList.add("hidden");
+  document.getElementById("ending").classList.remove("hidden");
+ }
+}
+
+function openLetter(){
+ document.getElementById("letter").classList.remove("hidden");
+ event.target.style.display="none";
+}
+</script>
+</body>
+</html>
